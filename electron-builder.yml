@@ -1,0 +1,47 @@
+appId: com.mog.desktop
+productName: MOG Desktop
+copyright: MOG
+directories:
+  output: release
+  buildResources: build
+extraMetadata:
+  name: mog-desktop
+  version: 1.0.0
+  description: MOG Desktop - Akıllı Masaüstü Düzenleyicisi
+  author: MOG
+  main: electron/main.cjs
+files:
+  - dist/**
+  - electron/**/*.cjs
+  - electron/assets/**
+  - package.json
+  - "!electron/scripts/**"
+  # Arayüz tek dosyaya derlendiği için çalışma zamanında gerekmeyen paketleri dışarıda bırak
+  - "!node_modules/{react,react-dom,scheduler,lucide-react,clsx,tailwind-merge}/**"
+  - "!node_modules/koffi/build/koffi/{darwin_*,freebsd_*,linux_*,musl_*,openbsd_*,win32_arm64,win32_ia32}/**"
+  - "!node_modules/koffi/src/**"
+  - "!node_modules/koffi/vendor/**"
+extraResources:
+  - from: electron/scripts
+    to: scripts
+asarUnpack:
+  - node_modules/koffi/**
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: MOG Desktop
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  installerLanguages: [tr_TR]
+  language: "1055"
+  artifactName: MOG-Desktop-Setup-${version}.${ext}
+  include: build/installer.nsh

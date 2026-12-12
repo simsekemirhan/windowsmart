@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+:root {
+  --accent: #3b82f6;
+  --accent-rgb: 59, 130, 246;
+  --glass: 0.42;
+  --blur: 22px;
+  --wp: none;
+  --wp-size: cover;
+  --wp-pos: 0 0;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  overflow: hidden;
+  color: #e8ecf4;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  background: transparent;
+}
+input,
+textarea {
+  user-select: text;
+}
+
+/* ---------- ana pencere ---------- */
+.app-shell {
+  background: radial-gradient(1200px 700px at 8% -10%, rgba(var(--accent-rgb), 0.22), transparent 60%), radial-gradient(900px 600px at 100% 110%, rgba(139, 92, 246, 0.16), transparent 60%), #0c111b;
+}
+body.mica .app-shell {
+  background: radial-gradient(1200px 700px at 8% -10%, rgba(var(--accent-rgb), 0.2), transparent 60%), radial-gradient(900px 600px at 100% 110%, rgba(139, 92, 246, 0.12), transparent 60%), rgba(12, 17, 27, 0.55);
+}
+.titlebar-drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
+}
+.card-hover:hover {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 34px;
+  padding: 0 0.85rem;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e8ecf4;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s, opacity 0.15s;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.btn-accent {
+  background: var(--accent);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(var(--accent-rgb), 0.7);
+}
+.btn-accent:hover {
+  background: var(--accent);
+  filter: brightness(1.12);
+}
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.3);
+}
+.btn-icon {
+  width: 34px;
+  padding: 0;
+  justify-content: center;
+}
+
+.input {
+  height: 36px;
+  width: 100%;
+  border-radius: 9px;
+  padding: 0 0.75rem;
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25);
+}
+select.input option {
+  background: #141a28;
+}
+
+.switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s;
+  flex: none;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.switch[aria-checked="true"] {
+  background: var(--accent);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* ---------- masaüstü panelleri ---------- */
+.dpanel {
+  position: absolute;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(18, 22, 34, 0.5);
+  animation: fadein 0.4s ease-out both;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.dpanel.dragging {
+  box-shadow: 0 30px 70px -14px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(var(--accent-rgb), 0.7);
+  transition: none;
+}
+.dpanel.drop-target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.55), 0 18px 50px -18px rgba(0, 0, 0, 0.55);
+}
+.dpanel::before {
+  content: "";
+  position: absolute;
+  inset: -60px;
+  z-index: -2;
+  background-image: var(--wp);
+  background-attachment: fixed;
+  background-size: var(--wp-size);
+  background-position: var(--wp-pos);
+  filter: blur(var(--blur)) saturate(1.35) brightness(0.9);
+}
+.dpanel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 40%), rgba(14, 18, 30, var(--glass));
+}
+[data-theme="light"] .dpanel {
+  color: #0f172a;
+}
+[data-theme="light"] .dpanel::after {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%), rgba(255, 255, 255, calc(var(--glass) + 0.1));
+}
+[data-theme="light"] .dpanel .tile:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.tile {
+  border-radius: 10px;
+  transition: background 0.12s, transform 0.12s;
+  cursor: default;
+}
+.tile:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.tile.selected {
+  background: rgba(var(--accent-rgb), 0.35);
+  outline: 1px solid rgba(var(--accent-rgb), 0.8);
+}
+.tile.dragging-item {
+  opacity: 0.4;
+}
+
+.topbar {
+  background: rgba(14, 18, 30, 0.55);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.6);
+}
+
+.menu {
+  background: rgba(24, 28, 42, 0.94);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+  padding: 5px;
+  min-width: 210px;
+  animation: pop 0.14s ease-out both;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: default;
+  position: relative;
+  color: #e8ecf4;
+}
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+.page-enter {
+  animation: pop 0.28s ease-out both;
+}
